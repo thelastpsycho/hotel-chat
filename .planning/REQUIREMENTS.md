@@ -193,10 +193,114 @@
 
 ## Traceability
 
-| Phase | Requirements |
-|-------|--------------|
-| 1 | TBD |
-| 2 | TBD |
-| 3 | TBD |
-| 4 | TBD |
-| 5 | TBD |
+| Requirement | Phase | Status |
+|-------------|-------|--------|
+| AUTH-01 | 1 | Pending |
+| AUTH-02 | 1 | Pending |
+| AUTH-03 | 1 | Pending |
+| AUTH-04 | 1 | Pending |
+| AUTH-05 | 1 | Pending |
+| HOTEL-01 | 1 | Pending |
+| HOTEL-02 | 1 | Pending |
+| ROOM-01 | 1 | Pending |
+| ROOM-02 | 1 | Pending |
+| ROOM-03 | 1 | Pending |
+| ROOM-04 | 1 | Pending |
+| API-01 | 1 | Pending |
+| API-02 | 1 | Pending |
+| API-03 | 1 | Pending |
+| API-04 | 1 | Pending |
+| API-05 | 1 | Pending |
+| API-06 | 1 | Pending |
+| INFRA-01 | 1 | Pending |
+| INFRA-02 | 1 | Pending |
+| INFRA-03 | 1 | Pending |
+| INFRA-04 | 1 | Pending |
+| INFRA-05 | 1 | Pending |
+| UI-01 | 1 | Pending |
+| UI-02 | 1 | Pending |
+| UI-04 | 1 | Pending |
+| CHAT-01 | 2 | Pending |
+| CHAT-02 | 2 | Pending |
+| CHAT-03 | 2 | Pending |
+| CHAT-04 | 2 | Pending |
+| WIDGET-01 | 2 | Pending |
+| WIDGET-02 | 2 | Pending |
+| WIDGET-03 | 2 | Pending |
+| PAGE-01 | 2 | Pending |
+| AI-FAQ-01 | 2 | Pending |
+| AI-FAQ-02 | 2 | Pending |
+| AI-FAQ-03 | 2 | Pending |
+| AI-FAQ-04 | 2 | Pending |
+| UI-03 | 2 | Pending |
+| UI-05 | 2 | Pending |
+| UI-06 | 2 | Pending |
+| UI-07 | 2 | Pending |
+| UI-08 | 2 | Pending |
+| UI-09 | 2 | Pending |
+| UI-10 | 2 | Pending |
+| REQ-01 | 3 | Pending |
+| REQ-02 | 3 | Pending |
+| REQ-03 | 3 | Pending |
+| REQ-04 | 3 | Pending |
+| ROUTE-01 | 3 | Pending |
+| ROUTE-02 | 3 | Pending |
+| ROUTE-03 | 3 | Pending |
+| ROUTE-04 | 3 | Pending |
+| ROUTE-05 | 3 | Pending |
+| STATUS-01 | 3 | Pending |
+| STATUS-02 | 3 | Pending |
+| STATUS-03 | 3 | Pending |
+| STATUS-04 | 3 | Pending |
+| STATUS-05 | 3 | Pending |
+| DEPT-01 | 3 | Pending |
+| STAFF-01 | 3 | Pending |
+| STAFF-02 | 3 | Pending |
+| STAFF-03 | 3 | Pending |
+| STAFF-04 | 3 | Pending |
+| DASH-01 | 4 | Pending |
+| DASH-02 | 4 | Pending |
+| DASH-03 | 4 | Pending |
+| DASH-04 | 4 | Pending |
+| DASH-05 | 4 | Pending |
+| DASH-06 | 4 | Pending |
+| DASH-07 | 4 | Pending |
+| DASH-08 | 4 | Pending |
+| ASSIGN-01 | 4 | Pending |
+| ASSIGN-02 | 4 | Pending |
+| ASSIGN-03 | 4 | Pending |
+| ASSIGN-04 | 4 | Pending |
+| ASSIGN-05 | 4 | Pending |
+| REAL-01 | 4 | Pending |
+| REAL-02 | 4 | Pending |
+| REAL-03 | 4 | Pending |
+| REAL-04 | 4 | Pending |
+| REAL-05 | 4 | Pending |
+| ANAL-01 | 5 | Pending |
+| ANAL-02 | 5 | Pending |
+| ANAL-03 | 5 | Pending |
+| ANAL-04 | 5 | Pending |
+| ANAL-05 | 5 | Pending |
+| ANAL-06 | 5 | Pending |
+| ANAL-07 | 5 | Pending |
+| NOTIF-01 | 5 | Pending |
+| NOTIF-02 | 5 | Pending |
+| NOTIF-03 | 5 | Pending |
+| NOTIF-04 | 5 | Pending |
+| NOTIF-05 | 5 | Pending |
+| NOTIF-06 | 5 | Pending |
+| RATE-01 | 5 | Pending |
+| RATE-02 | 5 | Pending |
+| RATE-03 | 5 | Pending |
+| RATE-04 | 5 | Pending |
+| ADMIN-01 | 5 | Pending |
+| ADMIN-02 | 5 | Pending |
+| ADMIN-03 | 5 | Pending |
+| ADMIN-04 | 5 | Pending |
+| ADMIN-05 | 5 | Pending |
+| ADMIN-06 | 5 | Pending |
+| AUDIT-01 | 5 | Pending |
+| AUDIT-02 | 5 | Pending |
+| AUDIT-03 | 5 | Pending |
+| AUDIT-04 | 5 | Pending |
+| AUDIT-05 | 5 | Pending |
