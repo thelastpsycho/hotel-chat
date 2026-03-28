@@ -3,6 +3,7 @@
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
+use App\Exceptions\Handler;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -30,5 +31,14 @@ return Application::configure(basePath: dirname(__DIR__))
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
-        //
+        // Register custom API exception handling
+        $exceptions->renderable(function (\Throwable $e, \Illuminate\Http\Request $request) {
+            // Only handle API routes
+            if (!$request->is('api/*')) {
+                return null;
+            }
+
+            $handler = new Handler(app());
+            return $handler->render($request, $e);
+        });
     })->create();
