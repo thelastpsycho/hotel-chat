@@ -16,6 +16,8 @@ return Application::configure(basePath: dirname(__DIR__))
             'auth.jwt' => \App\Http\Middleware\AuthenticateJwt::class,
             'hotel.access' => \App\Http\Middleware\CheckHotelAccess::class,
             'throttle' => \App\Http\Middleware\ThrottleRequests::class,
+            'validate.json' => \App\Http\Middleware\ValidateJsonApi::class,
+            'json.headers' => \App\Http\Middleware\SetJsonApiHeaders::class,
         ]);
 
         // Configure CORS for httpOnly cookies

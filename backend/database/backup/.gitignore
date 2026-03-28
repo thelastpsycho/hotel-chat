@@ -1,0 +1,6 @@
+# Ignore all backup files but keep the .gitignore
+*.sql
+*.sql.gz
+*.log
+!README.md
+!.gitignore
