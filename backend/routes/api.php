@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\V1\HotelController;
+use App\Http\Controllers\Api\V1\RoomController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -32,6 +33,24 @@ Route::prefix('v1')->group(function () {
         Route::prefix('hotels/{id}')->group(function () {
             Route::get('/rooms', [HotelController::class, 'rooms']);
             Route::get('/staff', [HotelController::class, 'staff']);
+        });
+
+        // Room management (scoped to hotel)
+        Route::prefix('hotels/{hotelId}')->group(function () {
+            Route::get('/rooms', [RoomController::class, 'index']);
+            Route::post('/rooms', [RoomController::class, 'store']);
+        });
+
+        // Individual room operations
+        Route::prefix('rooms')->group(function () {
+            Route::get('/{id}', [RoomController::class, 'show']);
+            Route::put('/{id}', [RoomController::class, 'update']);
+            Route::patch('/{id}', [RoomController::class, 'update']);
+            Route::delete('/{id}', [RoomController::class, 'destroy']);
+
+            // QR code operations (ROOM-03)
+            Route::get('/{id}/qr-code', [RoomController::class, 'downloadQrCode']);
+            Route::post('/{id}/qr-code/regenerate', [RoomController::class, 'regenerateQrCode']);
         });
     });
 });
