@@ -54,7 +54,7 @@ return [
 
         'stack' => [
             'driver' => 'stack',
-            'channels' => explode(',', (string) env('LOG_STACK', 'single')),
+            'channels' => ['daily'], // Changed to use daily logs
             'ignore_exceptions' => false,
         ],
 
@@ -65,11 +65,30 @@ return [
             'replace_placeholders' => true,
         ],
 
+        // Daily rotating logs (INFRA-04)
         'daily' => [
             'driver' => 'daily',
             'path' => storage_path('logs/laravel.log'),
             'level' => env('LOG_LEVEL', 'debug'),
-            'days' => env('LOG_DAILY_DAYS', 14),
+            'days' => env('LOG_DAYS', 30), // Keep 30 days of logs
+            'replace_placeholders' => true,
+        ],
+
+        // Separate channel for authentication events (INFRA-04)
+        'auth' => [
+            'driver' => 'daily',
+            'path' => storage_path('logs/auth.log'),
+            'level' => 'info',
+            'days' => 90, // Keep auth logs longer for security
+            'replace_placeholders' => true,
+        ],
+
+        // Separate channel for API errors (INFRA-04)
+        'api' => [
+            'driver' => 'daily',
+            'path' => storage_path('logs/api.log'),
+            'level' => 'error',
+            'days' => 60,
             'replace_placeholders' => true,
         ],
 
