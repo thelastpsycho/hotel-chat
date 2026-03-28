@@ -4,11 +4,11 @@
 
 ### Authentication & Multi-Tenancy
 
-- [ ] **AUTH-01**: Users (staff) can log in with email/password and stay authenticated across sessions
-- [ ] **AUTH-02**: Staff authentication is scoped to their hotel (hotel_id in JWT)
-- [ ] **AUTH-03**: Guests access via room-based sessions (JWT with room_id, no password required)
+- [x] **AUTH-01**: Users (staff) can log in with email/password and stay authenticated across sessions
+- [x] **AUTH-02**: Staff authentication is scoped to their hotel (hotel_id in JWT)
+- [x] **AUTH-03**: Guests access via room-based sessions (JWT with room_id, no password required)
 - [x] **AUTH-04**: Staff roles (Admin, Manager, Staff) control access permissions
-- [ ] **AUTH-05**: Per-hotel admin manages only their own hotel's data
+- [x] **AUTH-05**: Per-hotel admin manages only their own hotel's data
 
 ### Hotels & Rooms
 
@@ -156,7 +156,7 @@
 - [ ] **API-01**: RESTful API with versioned endpoints (/api/v1/)
 - [ ] **API-02**: API returns JSON responses
 - [ ] **API-03**: API uses proper HTTP status codes
-- [ ] **API-04**: API requires authentication (JWT tokens)
+- [x] **API-04**: API requires authentication (JWT tokens)
 - [ ] **API-05**: API rate limiting to prevent abuse
 - [ ] **API-06**: API request validation with clear error messages
 
@@ -195,11 +195,11 @@
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| AUTH-01 | 1 | Pending |
-| AUTH-02 | 1 | Pending |
-| AUTH-03 | 1 | Pending |
+| AUTH-01 | 1 | Complete |
+| AUTH-02 | 1 | Complete |
+| AUTH-03 | 1 | Complete |
 | AUTH-04 | 1 | Complete |
-| AUTH-05 | 1 | Pending |
+| AUTH-05 | 1 | Complete |
 | HOTEL-01 | 1 | Complete |
 | HOTEL-02 | 1 | Complete |
 | ROOM-01 | 1 | Complete |
@@ -209,7 +209,7 @@
 | API-01 | 1 | Pending |
 | API-02 | 1 | Pending |
 | API-03 | 1 | Pending |
-| API-04 | 1 | Pending |
+| API-04 | 1 | Complete |
 | API-05 | 1 | Pending |
 | API-06 | 1 | Pending |
 | INFRA-01 | 1 | Pending |
