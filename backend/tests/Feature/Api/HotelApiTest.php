@@ -11,17 +11,23 @@ class HotelApiTest extends TestCase
 {
     use RefreshDatabase;
 
+    private Hotel $hotel;
+
+    private string $token;
+
     protected function setUp(): void
     {
         parent::setUp();
 
-        // Create a hotel for testing
-        $this->hotel = Hotel::factory()->create();
+        // Create authenticated user
+        $auth = $this->createAuthUser();
+        $this->token = $auth['token'];
+        $this->hotel = $auth['hotel'];
     }
 
     public function test_get_hotels_returns_200_with_hotels_array()
     {
-        $response = $this->getJson('/api/v1/hotels');
+        $response = $this->withAuth($this->token)->getJson('/api/v1/hotels');
 
         $response->assertStatus(200)
             ->assertJsonStructure([
@@ -40,7 +46,7 @@ class HotelApiTest extends TestCase
             'email' => 'test@example.com',
         ];
 
-        $response = $this->postJson('/api/v1/hotels', $data);
+        $response = $this->withAuth($this->token)->postJson('/api/v1/hotels', $data);
 
         $response->assertStatus(201)
             ->assertJsonStructure([
@@ -62,7 +68,7 @@ class HotelApiTest extends TestCase
             'email' => 'invalid-email',
         ];
 
-        $response = $this->postJson('/api/v1/hotels', $data);
+        $response = $this->withAuth($this->token)->postJson('/api/v1/hotels', $data);
 
         $response->assertStatus(422)
             ->assertJsonValidationErrors(['name', 'email']);
@@ -70,7 +76,7 @@ class HotelApiTest extends TestCase
 
     public function test_get_hotel_by_id_returns_200_with_hotel_details()
     {
-        $response = $this->getJson("/api/v1/hotels/{$this->hotel->id}");
+        $response = $this->withAuth($this->token)->getJson("/api/v1/hotels/{$this->hotel->id}");
 
         $response->assertStatus(200)
             ->assertJsonStructure([
@@ -84,7 +90,7 @@ class HotelApiTest extends TestCase
     {
         $fakeId = '00000000-0000-0000-0000-000000000000';
 
-        $response = $this->getJson("/api/v1/hotels/{$fakeId}");
+        $response = $this->withAuth($this->token)->getJson("/api/v1/hotels/{$fakeId}");
 
         $response->assertStatus(404);
     }
@@ -96,7 +102,7 @@ class HotelApiTest extends TestCase
             'phone' => '555-9999',
         ];
 
-        $response = $this->putJson("/api/v1/hotels/{$this->hotel->id}", $data);
+        $response = $this->withAuth($this->token)->putJson("/api/v1/hotels/{$this->hotel->id}", $data);
 
         $response->assertStatus(200)
             ->assertJsonPath('data.name', 'Updated Hotel Name');
@@ -110,7 +116,7 @@ class HotelApiTest extends TestCase
 
     public function test_delete_hotel_by_id_deletes_hotel_and_returns_200()
     {
-        $response = $this->deleteJson("/api/v1/hotels/{$this->hotel->id}");
+        $response = $this->withAuth($this->token)->deleteJson("/api/v1/hotels/{$this->hotel->id}");
 
         $response->assertStatus(200)
             ->assertJsonPath('message', 'Hotel deleted successfully');

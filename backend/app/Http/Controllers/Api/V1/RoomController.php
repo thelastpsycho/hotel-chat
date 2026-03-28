@@ -88,7 +88,7 @@ class RoomController extends Controller
 
         // Enforce hotel access
         $userHotelId = $request->attributes->get('hotel_id');
-        if ($userHotelId && $room->hotel_id !== $userHotelId) {
+        if ($userHotelId && (string) $room->hotel_id !== (string) $userHotelId) {
             return response()->json([
                 'error' => 'Unauthorized: Cannot access other hotels',
             ], 403);
@@ -109,7 +109,7 @@ class RoomController extends Controller
 
         // Enforce hotel access
         $userHotelId = $request->attributes->get('hotel_id');
-        if ($userHotelId && $room->hotel_id !== $userHotelId) {
+        if ($userHotelId && (string) $room->hotel_id !== (string) $userHotelId) {
             return response()->json([
                 'error' => 'Unauthorized: Cannot modify other hotels',
             ], 403);
@@ -133,7 +133,7 @@ class RoomController extends Controller
 
         // Enforce hotel access
         $userHotelId = $request->attributes->get('hotel_id');
-        if ($userHotelId && $room->hotel_id !== $userHotelId) {
+        if ($userHotelId && (string) $room->hotel_id !== (string) $userHotelId) {
             return response()->json([
                 'error' => 'Unauthorized: Cannot delete other hotels',
             ], 403);
@@ -156,7 +156,7 @@ class RoomController extends Controller
 
         // Enforce hotel access
         $userHotelId = $request->attributes->get('hotel_id');
-        if ($userHotelId && $room->hotel_id !== $userHotelId) {
+        if ($userHotelId && (string) $room->hotel_id !== (string) $userHotelId) {
             return response()->json([
                 'error' => 'Unauthorized: Cannot access other hotels',
             ], 403);
@@ -181,7 +181,7 @@ class RoomController extends Controller
 
         // Enforce hotel access
         $userHotelId = $request->attributes->get('hotel_id');
-        if ($userHotelId && $room->hotel_id !== $userHotelId) {
+        if ($userHotelId && (string) $room->hotel_id !== (string) $userHotelId) {
             return response()->json([
                 'error' => 'Unauthorized: Cannot modify other hotels',
             ], 403);

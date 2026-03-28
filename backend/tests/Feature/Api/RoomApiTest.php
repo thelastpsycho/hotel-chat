@@ -13,12 +13,18 @@ class RoomApiTest extends TestCase
 {
     use RefreshDatabase;
 
+    private Hotel $hotel;
+
+    private string $token;
+
     protected function setUp(): void
     {
         parent::setUp();
 
-        // Create a hotel for testing
-        $this->hotel = Hotel::factory()->create();
+        // Create authenticated user and hotel
+        $auth = $this->createAuthUser();
+        $this->token = $auth['token'];
+        $this->hotel = $auth['hotel'];
 
         // Setup fake storage for QR codes
         Storage::fake('public');
@@ -31,7 +37,7 @@ class RoomApiTest extends TestCase
             'room_number' => '101',
         ]);
 
-        $response = $this->getJson("/api/v1/hotels/{$this->hotel->id}/rooms");
+        $response = $this->withAuth($this->token)->getJson("/api/v1/hotels/{$this->hotel->id}/rooms");
 
         $response->assertStatus(200)
             ->assertJsonStructure([
@@ -50,7 +56,7 @@ class RoomApiTest extends TestCase
             'is_active' => true,
         ];
 
-        $response = $this->postJson("/api/v1/hotels/{$this->hotel->id}/rooms", $data);
+        $response = $this->withAuth($this->token)->postJson("/api/v1/hotels/{$this->hotel->id}/rooms", $data);
 
         $response->assertStatus(201)
             ->assertJsonStructure([
@@ -117,7 +123,7 @@ class RoomApiTest extends TestCase
             'floor' => 2,
         ];
 
-        $response = $this->postJson("/api/v1/hotels/{$this->hotel->id}/rooms", $data);
+        $response = $this->withAuth($this->token)->postJson("/api/v1/hotels/{$this->hotel->id}/rooms", $data);
 
         // This should fail due to unique constraint
         $response->assertStatus(500);
@@ -136,7 +142,7 @@ class RoomApiTest extends TestCase
             'floor' => 3,
         ];
 
-        $response = $this->putJson("/api/v1/rooms/{$room->id}", $data);
+        $response = $this->withAuth($this->token)->putJson("/api/v1/rooms/{$room->id}", $data);
 
         $response->assertStatus(200)
             ->assertJsonPath('data.is_active', false)
@@ -156,7 +162,7 @@ class RoomApiTest extends TestCase
             'room_number' => '101',
         ]);
 
-        $response = $this->deleteJson("/api/v1/rooms/{$room->id}");
+        $response = $this->withAuth($this->token)->deleteJson("/api/v1/rooms/{$room->id}");
 
         $response->assertStatus(200)
             ->assertJsonPath('message', 'Room deleted successfully');

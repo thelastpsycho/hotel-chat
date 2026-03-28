@@ -17,11 +17,13 @@ class QrCodeTest extends TestCase
     {
         parent::setUp();
 
-        // Create a hotel for testing
-        $this->hotel = Hotel::factory()->create();
-
         // Setup fake storage for QR codes
         Storage::fake('public');
+
+        // Create authenticated user and hotel
+        $auth = $this->createAuthUser();
+        $this->token = $auth['token'];
+        $this->hotel = $auth['hotel'];
 
         // Create a room
         $this->room = Room::factory()->create([
@@ -60,13 +62,17 @@ class QrCodeTest extends TestCase
 
     public function test_qr_code_download_returns_png_image()
     {
-        $qrCodeService = app(QrCodeService::class);
-
         // Generate QR code first
+        $qrCodeService = app(QrCodeService::class);
         $qrCodeService->generateForRoom($this->room);
 
         // Download QR code (use get() not getJson() since it returns a file)
-        $response = $this->get("/api/v1/rooms/{$this->room->id}/qr-code");
+        $response = $this->withAuth($this->token)->get("/api/v1/rooms/{$this->room->id}/qr-code");
+
+        // Debug: check if we got 403
+        if ($response->status() === 403) {
+            $this->fail("Got 403 Forbidden. Room hotel_id: {$this->room->hotel_id}, User hotel_id: {$this->hotel->id}. Response: " . $response->getContent());
+        }
 
         $response->assertStatus(200);
         $this->assertNotEmpty($response->getContent());
