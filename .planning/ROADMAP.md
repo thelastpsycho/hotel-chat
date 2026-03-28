@@ -31,7 +31,15 @@
 4. System properly isolates data by hotel (staff only see their hotel's data)
 5. API endpoints are secured with JWT authentication and proper rate limiting
 
-**Plans**: TBD
+**Plans**: 6 plans
+
+**Plan List**:
+- [ ] 01-01-PLAN.md — Database schema for multi-tenant hotels, users, rooms, and departments
+- [ ] 01-02-PLAN.md — JWT authentication service with staff login and guest sessions
+- [ ] 01-03-PLAN.md — Hotel and room management API with QR code generation
+- [ ] 01-04-PLAN.md — Infrastructure setup including logging, backups, and audit trails
+- [ ] 01-05-PLAN.md — API rate limiting, request validation, and error handling
+- [ ] 01-06-PLAN.md — Next.js frontend with Tailwind CSS, API client, and authentication
 
 ### Phase 2: Guest Chat & AI FAQ
 
@@ -66,8 +74,7 @@
 - REQ-01, REQ-02, REQ-03, REQ-04
 - ROUTE-01, ROUTE-02, ROUTE-03, ROUTE-04, ROUTE-05
 - STATUS-01, STATUS-02, STATUS-03, STATUS-04, STATUS-05
-- DEPT-01, DEPT-02, DEPT-03, DEPT-04, DEPT-05
-- STAFF-01, STAFF-02, STAFF-03, STAFF-04
+- DEPT-01, STAFF-01, STAFF-02, STAFF-03, STAFF-04
 
 **Success Criteria** (what must be TRUE):
 1. Guest can make service request using natural language (no categorization required)
@@ -127,7 +134,7 @@
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation & Core Authentication | 0/0 | Not started | - |
+| 1. Foundation & Core Authentication | 0/6 | Not started | - |
 | 2. Guest Chat & AI FAQ | 0/0 | Not started | - |
 | 3. Service Requests & AI Routing | 0/0 | Not started | - |
 | 4. Staff Dashboard & Real-Time Operations | 0/0 | Not started | - |
