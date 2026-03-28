@@ -14,7 +14,7 @@ class CreateRoomRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'hotel_id' => ['required', 'uuid', 'exists:hotels,id'],
+            // hotel_id is extracted from URL, not request body
             'room_number' => ['required', 'string', 'max:50'],
             'floor' => ['nullable', 'integer'],
             'is_active' => ['boolean'],

@@ -107,4 +107,46 @@ class HotelController extends Controller
             'message' => 'Hotel deleted successfully',
         ], 200);
     }
+
+    /**
+     * GET /api/v1/hotels/{id}/rooms
+     * Get rooms for a hotel
+     */
+    public function rooms(Request $request, string $id)
+    {
+        $hotel = Hotel::with('rooms')->findOrFail($id);
+
+        // Enforce hotel access
+        $userHotelId = $request->attributes->get('hotel_id');
+        if ($userHotelId && $hotel->id !== $userHotelId) {
+            return response()->json([
+                'error' => 'Unauthorized: Cannot access other hotels',
+            ], 403);
+        }
+
+        return response()->json([
+            'data' => $hotel->rooms,
+        ], 200);
+    }
+
+    /**
+     * GET /api/v1/hotels/{id}/staff
+     * Get staff for a hotel
+     */
+    public function staff(Request $request, string $id)
+    {
+        $hotel = Hotel::with('users')->findOrFail($id);
+
+        // Enforce hotel access
+        $userHotelId = $request->attributes->get('hotel_id');
+        if ($userHotelId && $hotel->id !== $userHotelId) {
+            return response()->json([
+                'error' => 'Unauthorized: Cannot access other hotels',
+            ], 403);
+        }
+
+        return response()->json([
+            'data' => $hotel->users,
+        ], 200);
+    }
 }

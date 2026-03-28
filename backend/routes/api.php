@@ -23,6 +23,12 @@ Route::prefix('v1')->group(function () {
 
     // Protected routes (require JWT auth)
     Route::middleware(['auth.jwt', 'hotel.access'])->group(function () {
+        // Room management (scoped to hotel) - must come before hotel/{id} routes
+        Route::prefix('hotels/{hotelId}')->group(function () {
+            Route::get('/rooms', [RoomController::class, 'index']);
+            Route::post('/rooms', [RoomController::class, 'store']);
+        });
+
         // Hotel management
         Route::get('/hotels/{id}', [HotelController::class, 'show']);
         Route::put('/hotels/{id}', [HotelController::class, 'update']);
@@ -33,12 +39,6 @@ Route::prefix('v1')->group(function () {
         Route::prefix('hotels/{id}')->group(function () {
             Route::get('/rooms', [HotelController::class, 'rooms']);
             Route::get('/staff', [HotelController::class, 'staff']);
-        });
-
-        // Room management (scoped to hotel)
-        Route::prefix('hotels/{hotelId}')->group(function () {
-            Route::get('/rooms', [RoomController::class, 'index']);
-            Route::post('/rooms', [RoomController::class, 'store']);
         });
 
         // Individual room operations

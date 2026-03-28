@@ -15,7 +15,7 @@ return new class extends Migration
             $table->uuid('id')->primary();
             $table->uuid('hotel_id');
             $table->string('room_number', 50);
-            $table->string('qr_code', 255)->unique();
+            $table->string('qr_code', 255)->unique()->nullable();
             $table->string('qr_code_url', 500)->nullable();
             $table->boolean('is_active')->default(true);
             $table->integer('floor')->nullable();
