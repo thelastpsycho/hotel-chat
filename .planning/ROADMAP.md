@@ -34,7 +34,7 @@
 **Plans**: 6 plans
 
 **Plan List**:
-- [ ] 01-01-PLAN.md — Database schema for multi-tenant hotels, users, rooms, and departments
+- [x] 01-01-PLAN.md — Database schema for multi-tenant hotels, users, rooms, and departments
 - [ ] 01-02-PLAN.md — JWT authentication service with staff login and guest sessions
 - [ ] 01-03-PLAN.md — Hotel and room management API with QR code generation
 - [ ] 01-04-PLAN.md — Infrastructure setup including logging, backups, and audit trails

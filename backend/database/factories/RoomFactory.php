@@ -2,12 +2,11 @@
 
 namespace Database\Factories;
 
-use App\Models\Room;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Str;
 
 /**
- * @extends Factory<Room>
+ * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Room>
  */
 class RoomFactory extends Factory
 {
@@ -18,14 +17,14 @@ class RoomFactory extends Factory
      */
     public function definition(): array
     {
-        $roomNumber = fake()->numberBetween(100, 999);
         return [
-            'hotel_id' => Str::uuid()->toString(),
-            'room_number' => (string) $roomNumber,
-            'qr_code' => 'room-' . Str::uuid()->toString(),
+            'id' => Str::uuid(),
+            'hotel_id' => HotelFactory::new(),
+            'room_number' => (string) fake()->numberBetween(100, 999),
+            'floor' => fake()->numberBetween(1, 10),
+            'qr_code' => null,
             'qr_code_url' => null,
             'is_active' => true,
-            'floor' => fake()->numberBetween(1, 20),
         ];
     }
 }

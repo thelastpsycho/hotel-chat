@@ -7,14 +7,14 @@
 - [ ] **AUTH-01**: Users (staff) can log in with email/password and stay authenticated across sessions
 - [ ] **AUTH-02**: Staff authentication is scoped to their hotel (hotel_id in JWT)
 - [ ] **AUTH-03**: Guests access via room-based sessions (JWT with room_id, no password required)
-- [ ] **AUTH-04**: Staff roles (Admin, Manager, Staff) control access permissions
+- [x] **AUTH-04**: Staff roles (Admin, Manager, Staff) control access permissions
 - [ ] **AUTH-05**: Per-hotel admin manages only their own hotel's data
 
 ### Hotels & Rooms
 
-- [ ] **HOTEL-01**: System supports multiple hotels with data isolation
-- [ ] **HOTEL-02**: Hotels can be created and managed by super admin
-- [ ] **ROOM-01**: Rooms can be created per hotel with room number and QR code
+- [x] **HOTEL-01**: System supports multiple hotels with data isolation
+- [x] **HOTEL-02**: Hotels can be created and managed by super admin
+- [x] **ROOM-01**: Rooms can be created per hotel with room number and QR code
 - [ ] **ROOM-02**: Each room has a unique QR code that links to that room's chat
 - [ ] **ROOM-03**: QR codes are generated in-app and are printable
 - [ ] **ROOM-04**: Rooms can be activated/deactivated (for maintenance, etc.)
@@ -62,9 +62,9 @@
 
 ### Departments & Staff
 
-- [ ] **DEPT-01**: System supports 5 global departments: Housekeeping, Engineering/Maintenance, F&B, Front Desk/Concierge, General
-- [ ] **STAFF-01**: Staff belong to a specific hotel
-- [ ] **STAFF-02**: Staff can be assigned access to one or more departments
+- [x] **DEPT-01**: System supports 5 global departments: Housekeeping, Engineering/Maintenance, F&B, Front Desk/Concierge, General
+- [x] **STAFF-01**: Staff belong to a specific hotel
+- [x] **STAFF-02**: Staff can be assigned access to one or more departments
 - [ ] **STAFF-03**: Staff profiles include: name, email, role, department access, Telegram ID (optional)
 - [ ] **STAFF-04**: Managers can manage staff within their hotel
 
@@ -198,11 +198,11 @@
 | AUTH-01 | 1 | Pending |
 | AUTH-02 | 1 | Pending |
 | AUTH-03 | 1 | Pending |
-| AUTH-04 | 1 | Pending |
+| AUTH-04 | 1 | Complete |
 | AUTH-05 | 1 | Pending |
-| HOTEL-01 | 1 | Pending |
-| HOTEL-02 | 1 | Pending |
-| ROOM-01 | 1 | Pending |
+| HOTEL-01 | 1 | Complete |
+| HOTEL-02 | 1 | Complete |
+| ROOM-01 | 1 | Complete |
 | ROOM-02 | 1 | Pending |
 | ROOM-03 | 1 | Pending |
 | ROOM-04 | 1 | Pending |
@@ -253,9 +253,9 @@
 | STATUS-03 | 3 | Pending |
 | STATUS-04 | 3 | Pending |
 | STATUS-05 | 3 | Pending |
-| DEPT-01 | 3 | Pending |
-| STAFF-01 | 3 | Pending |
-| STAFF-02 | 3 | Pending |
+| DEPT-01 | 3 | Complete |
+| STAFF-01 | 3 | Complete |
+| STAFF-02 | 3 | Complete |
 | STAFF-03 | 3 | Pending |
 | STAFF-04 | 3 | Pending |
 | DASH-01 | 4 | Pending |

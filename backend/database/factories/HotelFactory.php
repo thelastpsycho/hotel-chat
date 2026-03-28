@@ -2,12 +2,11 @@
 
 namespace Database\Factories;
 
-use App\Models\Hotel;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Str;
 
 /**
- * @extends Factory<Hotel>
+ * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Hotel>
  */
 class HotelFactory extends Factory
 {
@@ -19,7 +18,8 @@ class HotelFactory extends Factory
     public function definition(): array
     {
         return [
-            'name' => fake()->company() . ' Hotel',
+            'id' => Str::uuid(),
+            'name' => fake()->company(),
             'address' => fake()->address(),
             'phone' => fake()->phoneNumber(),
             'email' => fake()->companyEmail(),
