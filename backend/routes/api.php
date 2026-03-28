@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\Api\V1\HotelController;
 use App\Http\Controllers\Api\V1\RoomController;
 use Illuminate\Support\Facades\Route;
@@ -17,9 +18,19 @@ use Illuminate\Support\Facades\Route;
 
 // API versioning (per API-01)
 Route::prefix('v1')->group(function () {
-    // Public routes (no auth required for now)
-    Route::get('/hotels', [HotelController::class, 'index']);
-    Route::post('/hotels', [HotelController::class, 'store']);
+    // Public authentication routes
+    Route::post('/auth/login', [AuthController::class, 'login']);
+    Route::post('/auth/guest-session', [AuthController::class, 'guestSession']);
+
+    // Protected routes (require JWT auth)
+    Route::middleware(['auth.jwt', 'hotel.access'])->group(function () {
+        // Authentication endpoints
+        Route::get('/auth/me', [AuthController::class, 'me']);
+        Route::post('/auth/logout', [AuthController::class, 'logout']);
+
+        // Public routes (no auth required for now)
+        Route::get('/hotels', [HotelController::class, 'index']);
+        Route::post('/hotels', [HotelController::class, 'store']);
 
     // Protected routes (require JWT auth)
     Route::middleware(['auth.jwt', 'hotel.access'])->group(function () {

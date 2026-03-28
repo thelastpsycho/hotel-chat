@@ -16,6 +16,15 @@ return Application::configure(basePath: dirname(__DIR__))
             'auth.jwt' => \App\Http\Middleware\AuthenticateJwt::class,
             'hotel.access' => \App\Http\Middleware\CheckHotelAccess::class,
         ]);
+
+        // Configure CORS for httpOnly cookies
+        $middleware->api(prepend: [
+            \Illuminate\Http\Middleware\HandleCors::class,
+        ]);
+
+        $middleware->validateCsrfTokens(except: [
+            'api/*',
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //
