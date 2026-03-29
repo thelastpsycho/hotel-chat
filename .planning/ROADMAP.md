@@ -141,3 +141,15 @@
 | 3. Service Requests & AI Routing | 0/0 | Not started | - |
 | 4. Staff Dashboard & Real-Time Operations | 0/0 | Not started | - |
 | 5. Analytics, Notifications & Polish | 0/0 | Not started | - |
+
+## Backlog
+
+### Phase 999.1: User Management Feature (BACKLOG)
+
+**Goal**: Ability for admin to manage users, add/edit/delete staff members, assign roles and departments
+
+**Requirements**: TBD
+**Plans**: 0 plans
+
+Plans:
+- [ ] TBD (promote with /gsd:review-backlog when ready)
