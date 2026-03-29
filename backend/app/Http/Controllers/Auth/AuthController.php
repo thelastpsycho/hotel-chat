@@ -46,6 +46,10 @@ class AuthController extends Controller
                 'role' => $user->role,
                 'hotel_id' => $user->hotel_id,
                 'department_access' => $user->departments->pluck('id')->toArray(),
+                'telegram_id' => $user->telegram_id,
+                'email_verified_at' => $user->email_verified_at,
+                'created_at' => $user->created_at,
+                'updated_at' => $user->updated_at,
             ],
         ])->cookie(
             'jwt_token',

@@ -63,4 +63,12 @@ class User extends Authenticatable
     {
         return $this->belongsToMany(Department::class)->withTimestamps();
     }
+
+    /**
+     * Get the notification preferences for the user.
+     */
+    public function notificationPreferences()
+    {
+        return $this->hasOne(StaffNotificationPreference::class);
+    }
 }

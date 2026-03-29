@@ -1,14 +1,19 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { authApi } from '@/lib/api';
 import { useAuthStore } from '@/lib/zustand/authStore';
 import type { User, Room } from '@hotel-system/types';
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const { setUser, setRoom, setLoading, clearAuth } = useAuthStore();
+  const hasChecked = useRef(false);
 
   useEffect(() => {
+    // Only check once on mount to avoid loops
+    if (hasChecked.current) return;
+    hasChecked.current = true;
+
     // Check authentication status on mount
     const checkAuth = async () => {
       try {
@@ -28,7 +33,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     };
 
     checkAuth();
-  }, [setUser, setRoom, setLoading, clearAuth]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   return <>{children}</>;
 }
