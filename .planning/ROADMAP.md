@@ -2,7 +2,7 @@
 
 ## Phases
 
-- [ ] **Phase 1: Foundation & Core Authentication** - Multi-tenant system with authentication, hotel/room management, and infrastructure
+- [x] **Phase 1: Foundation & Core Authentication** - Multi-tenant system with authentication, hotel/room management, and infrastructure (completed 2026-03-29)
 - [ ] **Phase 2: Guest Chat & AI FAQ** - Chat interface with AI-powered FAQ responses for guests
 - [ ] **Phase 3: Service Requests & AI Routing** - Service request creation with AI classification and routing to departments
 - [ ] **Phase 4: Staff Dashboard & Real-Time Operations** - Staff dashboard with real-time updates and request management
@@ -38,7 +38,7 @@
 - [x] 01-02-PLAN.md — JWT authentication service with staff login and guest sessions
 - [x] 01-03-PLAN.md — Hotel and room management API with QR code generation (SUMMARY: 01-03-SUMMARY.md)
 - [x] 01-04-PLAN.md — Infrastructure setup including logging, backups, and audit trails
-- [ ] 01-05-PLAN.md — API rate limiting, request validation, and error handling
+- [x] 01-05-PLAN.md — API rate limiting, request validation, and error handling
 - [x] 01-06-PLAN.md — Next.js frontend with Tailwind CSS, API client, and authentication
 
 **Progress**: 2 of 6 plans complete (33%)
@@ -136,7 +136,7 @@
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation & Core Authentication | 0/6 | Not started | - |
+| 1. Foundation & Core Authentication | 6/6 | Complete   | 2026-03-29 |
 | 2. Guest Chat & AI FAQ | 0/0 | Not started | - |
 | 3. Service Requests & AI Routing | 0/0 | Not started | - |
 | 4. Staff Dashboard & Real-Time Operations | 0/0 | Not started | - |

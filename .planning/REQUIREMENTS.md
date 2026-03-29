@@ -157,8 +157,8 @@
 - [x] **API-02**: API returns JSON responses
 - [ ] **API-03**: API uses proper HTTP status codes
 - [x] **API-04**: API requires authentication (JWT tokens)
-- [ ] **API-05**: API rate limiting to prevent abuse
-- [ ] **API-06**: API request validation with clear error messages
+- [x] **API-05**: API rate limiting to prevent abuse
+- [x] **API-06**: API request validation with clear error messages
 
 ### Infrastructure
 
@@ -210,8 +210,8 @@
 | API-02 | 1 | Complete |
 | API-03 | 1 | Pending |
 | API-04 | 1 | Complete |
-| API-05 | 1 | Pending |
-| API-06 | 1 | Pending |
+| API-05 | 1 | Complete |
+| API-06 | 1 | Complete |
 | INFRA-01 | 1 | Complete |
 | INFRA-02 | 1 | Complete |
 | INFRA-03 | 1 | Complete |
