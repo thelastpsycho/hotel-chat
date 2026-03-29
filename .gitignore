@@ -1,1 +1,62 @@
+# Claude Code
 .claude/settings.local.json
+
+# Laravel (backend)
+/backend/node_modules
+/backend/public/hot
+/backend/public/storage
+/backend/storage/*.key
+/backend/vendor
+/backend/.env
+/backend/.env.backup
+/backend/.env.production
+/backend/.phpunit.result.cache
+/backend/Homestead.json
+/backend/Homestead.yaml
+/backend/npm-debug.log
+/backend/yarn-error.log
+/backend/.fleet
+/backend/.idea
+/backend/.vscode
+
+# Next.js (frontend)
+/frontend/.next
+/frontend/.turbo
+/frontend/node_modules
+/frontend/out
+/frontend/dist
+/frontend/.env*.local
+/frontend/next-env.d.ts
+/frontend/tsconfig.tsbuildinfo
+/frontend/vercel.json
+/frontend/.deployment
+/frontend/npm-debug.log*
+/frontend/yarn-debug.log*
+/frontend/yarn-error.log*
+
+# Shared types
+/packages/types/node_modules
+/packages/types/dist
+/packages/types/*.tsbuildinfo
+
+# Yarn workspace
+.yarn/cache
+.yarn/unplugged
+.yarn/build-state.yml
+.yarn/install-state.gz
+.pnp.*
+
+# Root node_modules (if yarn install runs at root)
+/node_modules
+
+# IDEs
+.idea
+.vscode
+*.swp
+*.swo
+*~
+.DS_Store
+
+# OS
+.DS_Store
+Thumbs.db
