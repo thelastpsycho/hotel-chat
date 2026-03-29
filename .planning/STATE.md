@@ -28,10 +28,10 @@ Make a request and have it reach the right staff. This drives all prioritization
 
 ## Current Position
 
-**Phase**: 01 (Foundation & Core Authentication) — COMPLETE
-**Plan**: 6 of 6 (01-06: Next.js Frontend Initialization)
-**Status**: Frontend initialized with Next.js, Tailwind CSS, API client, authentication, and theming
-**Progress**: ▰▰▰▰▰▰ 100% complete (6/6 plans in Phase 1)
+**Phase**: 05 (Analytics, Notifications & Polish) — DISCUSSED
+**Plan**: 0 of TBD (Phase 5 context gathered, awaiting planning)
+**Status**: Context captured with 21 implementation decisions across analytics, notifications, ratings, admin, and audit logging
+**Progress**: ▰▱▱▱▱▱ 20% complete (context gathered, plans pending)
 
 ## Performance Metrics
 
@@ -90,9 +90,15 @@ Make a request and have it reach the right staff. This drives all prioritization
 | Monorepo structure | Shared types, coordinated releases | Implemented with Yarn workspaces |
 | Premium minimal UI | Matches hotel brand expectations | Implemented with Tailwind CSS |
 | Mobile-first design | Guests use phones, staff mobile-first | Implemented with responsive breakpoints |
+| Telegram bot verification codes | Self-service account linking | Phase 5 decision (D-05) |
+| Three response time metrics | Different metrics for different needs | Phase 5 decision (D-01) |
+| 5-star + emoji rating UI | Expressive, mobile-friendly | Phase 5 decision (D-13) |
+| First rating final | Prevents manipulation | Phase 5 decision (D-14) |
+| Admin tab in staff dashboard | Cohesive experience | Phase 5 decision (D-17) |
 | Phase 01 P02 | 415 | 4 tasks | 25 files |
 | Phase 01-foundation-core-authentication P04 | 5min | 4 tasks | 20 files |
 | Phase 01 P06 | 4min | 4 tasks | 21 files |
+| Phase 05 context | 2026-03-29 | 21 decisions | Analytics, notifications, ratings, admin, audit |
 
 ### Requirements Coverage
 
@@ -123,9 +129,9 @@ Make a request and have it reach the right staff. This drives all prioritization
 
 ## Session Continuity
 
-**Last Session**: 2026-03-29 (Phase 1 Plan 6 execution)
-**Current Session**: 2026-03-29 (Phase 1 Plan 6 execution)
-**Next Session**: Phase 2 (Guest Chat & AI FAQ)
+**Last Session**: 2026-03-29 (Phase 5 discussion)
+**Current Session**: 2026-03-29 (Phase 5 discussion)
+**Next Session**: Phase 5 planning or execution
 
 **Context Handoff**:
 
