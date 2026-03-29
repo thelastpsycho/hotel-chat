@@ -4,7 +4,6 @@ namespace App\Http\Controllers;
 
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Http\JsonResponse;
-use Illuminate\Validation\ValidationException;
 
 abstract class ApiController extends Controller
 {
@@ -19,7 +18,7 @@ abstract class ApiController extends Controller
             return response()->json([
                 'data' => $callback($data),
             ], 200);
-        } catch (ValidationException $e) {
+        } catch (\Illuminate\Validation\ValidationException $e) {
             return response()->json([
                 'error' => 'Validation failed',
                 'message' => 'The given data was invalid.',

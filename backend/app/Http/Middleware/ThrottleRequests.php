@@ -51,12 +51,14 @@ class ThrottleRequests
     private function resolveRequestSignature(Request $request): string
     {
         $user = $request->user();
+        $route = $request->route();
+        $routeIdentifier = $route->getName() ?? $route->uri();
 
         // Prioritize user-based limiting for authenticated users
         if ($user && config('api.rate_limiting.by_user')) {
             return sha1(
                 $user->id .
-                '|' . $request->route()->getName() .
+                '|' . $routeIdentifier .
                 '|' . $request->ip()
             );
         }
@@ -65,7 +67,7 @@ class ThrottleRequests
         if (config('api.rate_limiting.by_ip')) {
             return sha1(
                 $request->ip() .
-                '|' . $request->route()->getName()
+                '|' . $routeIdentifier
             );
         }
 
