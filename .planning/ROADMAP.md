@@ -39,7 +39,7 @@
 - [x] 01-03-PLAN.md — Hotel and room management API with QR code generation (SUMMARY: 01-03-SUMMARY.md)
 - [x] 01-04-PLAN.md — Infrastructure setup including logging, backups, and audit trails
 - [ ] 01-05-PLAN.md — API rate limiting, request validation, and error handling
-- [ ] 01-06-PLAN.md — Next.js frontend with Tailwind CSS, API client, and authentication
+- [x] 01-06-PLAN.md — Next.js frontend with Tailwind CSS, API client, and authentication
 
 **Progress**: 2 of 6 plans complete (33%)
 
