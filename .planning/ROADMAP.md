@@ -37,7 +37,7 @@
 - [x] 01-01-PLAN.md — Database schema for multi-tenant hotels, users, rooms, and departments (SUMMARY: 01-01-SUMMARY.md)
 - [x] 01-02-PLAN.md — JWT authentication service with staff login and guest sessions
 - [x] 01-03-PLAN.md — Hotel and room management API with QR code generation (SUMMARY: 01-03-SUMMARY.md)
-- [ ] 01-04-PLAN.md — Infrastructure setup including logging, backups, and audit trails
+- [x] 01-04-PLAN.md — Infrastructure setup including logging, backups, and audit trails
 - [ ] 01-05-PLAN.md — API rate limiting, request validation, and error handling
 - [ ] 01-06-PLAN.md — Next.js frontend with Tailwind CSS, API client, and authentication
 
